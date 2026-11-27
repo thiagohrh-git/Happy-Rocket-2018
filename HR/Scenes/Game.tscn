@@ -1,0 +1,240 @@
+[gd_scene format=3 uid="uid://b4cfc3d502a1"]
+
+[ext_resource type="Script" uid="uid://mgrdu1b0traf" path="res://Scripts/Game.gd" id="1"]
+[ext_resource type="PackedScene" path="res://Scenes/StarShip.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://Scenes/MotherBrain.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://Scenes/Emotes/Emotes.tscn" id="4"]
+[ext_resource type="Script" uid="uid://bdcml0s8fvjte" path="res://Scripts/PlutoniumSpawner.gd" id="5"]
+[ext_resource type="PackedScene" path="res://Scenes/Plutonium/Plutonium.tscn" id="6"]
+[ext_resource type="Script" uid="uid://0sbf66ihiwxt" path="res://Scripts/EnemySpawner.gd" id="7"]
+[ext_resource type="PackedScene" path="res://Scenes/Enemy/EnemySpawner.tscn" id="8"]
+[ext_resource type="PackedScene" path="res://Scenes/Enemy/Enemy.tscn" id="9"]
+
+[sub_resource type="RectangleShape2D" id="1"]
+size = Vector2(5.65094, 610.416)
+
+[sub_resource type="RectangleShape2D" id="2"]
+size = Vector2(1028.166, 5.54016)
+
+[node name="Game" type="Node" unique_id=412673591]
+script = ExtResource("1")
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=463926317]
+
+[node name="Info Holder" type="Control" parent="HUD" unique_id=352868940]
+layout_mode = 3
+anchors_preset = 0
+
+[node name="RelevantInfo" type="CenterContainer" parent="HUD/Info Holder" unique_id=1014586567]
+layout_mode = 0
+mouse_filter = 0
+
+[node name="Label" type="Label" parent="HUD/Info Holder/RelevantInfo" unique_id=443180400]
+layout_mode = 2
+
+[node name="Credits" type="Label" parent="HUD/Info Holder" unique_id=948118447]
+layout_mode = 0
+text = "Programmer: Thiago Henrique Rodrigues Hardt. A college project for AI in Games, Unisinos, 08/2018."
+
+[node name="Exit Instructions" type="Label" parent="HUD/Info Holder" unique_id=1448405146]
+layout_mode = 0
+text = "Press \"Esc to exit\""
+
+[node name="Buttons" type="Control" parent="HUD" unique_id=1591580855]
+layout_mode = 3
+anchors_preset = 0
+
+[node name="StarShip" parent="." unique_id=1317323628 instance=ExtResource("2")]
+
+[node name="MotherBrain" parent="." unique_id=893488625 instance=ExtResource("3")]
+emote_machine = ExtResource("4")
+
+[node name="PlutoniumSpawner" type="Node" parent="." unique_id=2075100868]
+script = ExtResource("5")
+Plutonium = ExtResource("6")
+
+[node name="TimeToSpawn" type="Timer" parent="PlutoniumSpawner" unique_id=1101257850]
+process_mode = 1
+wait_time = 5.0
+
+[node name="SpawnPosition" type="Marker2D" parent="PlutoniumSpawner" unique_id=2027808722]
+position = Vector2(516.506, 303.861)
+
+[node name="Walls" type="Node2D" parent="." unique_id=1232824939]
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Walls" unique_id=1213464385]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/StaticBody2D" unique_id=1752162898]
+position = Vector2(3.32411, 298.061)
+shape = SubResource("1")
+
+[node name="StaticBody2D2" type="StaticBody2D" parent="Walls" unique_id=663371557]
+position = Vector2(1019.99, 3.3241)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/StaticBody2D2" unique_id=1063497914]
+position = Vector2(3.32411, 298.061)
+shape = SubResource("1")
+
+[node name="StaticBody2D3" type="StaticBody2D" parent="Walls" unique_id=1234880206]
+position = Vector2(511.802, -297.572)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/StaticBody2D3" unique_id=230268181]
+position = Vector2(3.32411, 298.061)
+shape = SubResource("2")
+
+[node name="StaticBody2D4" type="StaticBody2D" parent="Walls" unique_id=519149775]
+position = Vector2(508.101, 305.729)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/StaticBody2D4" unique_id=1736213020]
+position = Vector2(3.32411, 298.061)
+shape = SubResource("2")
+
+[node name="EnemySpawner" type="Node" parent="." unique_id=520307684]
+script = ExtResource("7")
+max_enemy_number = 5
+
+[node name="Spawners" type="Node" parent="EnemySpawner" unique_id=1287625118]
+
+[node name="EnemySpawner" parent="EnemySpawner/Spawners" unique_id=1131567417 instance=ExtResource("8")]
+position = Vector2(-95.2004, 151.987)
+audio_bus_name = &"Master"
+random_speed = true
+spawn_object = ExtResource("9")
+shoot_direction = "right"
+speed = 150
+
+[node name="EnemySpawner6" parent="EnemySpawner/Spawners" unique_id=1370332096 instance=ExtResource("8")]
+position = Vector2(1115.68, 202.092)
+audio_bus_name = &"Master"
+random_speed = true
+spawn_object = ExtResource("9")
+shoot_direction = "left"
+speed = 150
+
+[node name="EnemySpawner2" parent="EnemySpawner/Spawners" unique_id=1709454641 instance=ExtResource("8")]
+position = Vector2(-98.5408, 419.216)
+audio_bus_name = &"Master"
+random_speed = true
+spawn_object = ExtResource("9")
+shoot_direction = "right"
+speed = 150
+
+[node name="EnemySpawner5" parent="EnemySpawner/Spawners" unique_id=1875338635 instance=ExtResource("8")]
+position = Vector2(1112.34, 469.322)
+audio_bus_name = &"Master"
+random_speed = true
+spawn_object = ExtResource("9")
+shoot_direction = "left"
+speed = 150
+
+[node name="EnemySpawner3" parent="EnemySpawner/Spawners" unique_id=1998371570 instance=ExtResource("8")]
+position = Vector2(-98.5408, 277.251)
+audio_bus_name = &"Master"
+random_speed = true
+spawn_object = ExtResource("9")
+shoot_direction = "right"
+speed = 150
+
+[node name="EnemySpawner4" parent="EnemySpawner/Spawners" unique_id=655256640 instance=ExtResource("8")]
+position = Vector2(1112.34, 327.356)
+audio_bus_name = &"Master"
+random_speed = true
+spawn_object = ExtResource("9")
+shoot_direction = "left"
+speed = 150
+
+[node name="EnemySpawner7" parent="EnemySpawner/Spawners" unique_id=932050135 instance=ExtResource("8")]
+position = Vector2(193.697, -54.0454)
+audio_bus_name = &"Master"
+random_speed = true
+spawn_object = ExtResource("9")
+shoot_direction = "down"
+speed = 150
+
+[node name="EnemySpawner8" parent="EnemySpawner/Spawners" unique_id=1129692677 instance=ExtResource("8")]
+position = Vector2(413.105, -54.0454)
+audio_bus_name = &"Master"
+random_speed = true
+spawn_object = ExtResource("9")
+shoot_direction = "down"
+speed = 150
+
+[node name="EnemySpawner9" parent="EnemySpawner/Spawners" unique_id=320164902 instance=ExtResource("8")]
+position = Vector2(632.514, -54.0454)
+audio_bus_name = &"Master"
+random_speed = true
+spawn_object = ExtResource("9")
+shoot_direction = "down"
+speed = 150
+
+[node name="EnemySpawner10" parent="EnemySpawner/Spawners" unique_id=1619989204 instance=ExtResource("8")]
+position = Vector2(858.074, -47.8938)
+audio_bus_name = &"Master"
+random_speed = true
+spawn_object = ExtResource("9")
+shoot_direction = "down"
+speed = 150
+
+[node name="EnemySpawner11" parent="EnemySpawner/Spawners" unique_id=934165434 instance=ExtResource("8")]
+position = Vector2(757.597, 684.151)
+audio_bus_name = &"Master"
+random_speed = true
+spawn_object = ExtResource("9")
+shoot_direction = "up"
+speed = 150
+
+[node name="EnemySpawner12" parent="EnemySpawner/Spawners" unique_id=1516189329 instance=ExtResource("8")]
+position = Vector2(507.43, 704.657)
+audio_bus_name = &"Master"
+random_speed = true
+spawn_object = ExtResource("9")
+shoot_direction = "up"
+speed = 150
+
+[node name="EnemySpawner13" parent="EnemySpawner/Spawners" unique_id=1502414481 instance=ExtResource("8")]
+position = Vector2(294.174, 700.556)
+audio_bus_name = &"Master"
+random_speed = true
+spawn_object = ExtResource("9")
+shoot_direction = "up"
+speed = 150
+
+[node name="EnemySpawner14" parent="EnemySpawner/Spawners" unique_id=1113771085 instance=ExtResource("8")]
+position = Vector2(39.9059, 690.303)
+audio_bus_name = &"Master"
+random_speed = true
+spawn_object = ExtResource("9")
+shoot_direction = "upright"
+speed = 150
+
+[node name="EnemySpawner15" parent="EnemySpawner/Spawners" unique_id=12460197 instance=ExtResource("8")]
+position = Vector2(1052.88, 702.606)
+audio_bus_name = &"Master"
+random_speed = true
+spawn_object = ExtResource("9")
+shoot_direction = "upleft"
+speed = 150
+
+[node name="EnemySpawner16" parent="EnemySpawner/Spawners" unique_id=298137754 instance=ExtResource("8")]
+position = Vector2(1118.49, -56.0959)
+audio_bus_name = &"Master"
+random_speed = true
+spawn_object = ExtResource("9")
+shoot_direction = "downleft"
+speed = 150
+
+[node name="EnemySpawner17" parent="EnemySpawner/Spawners" unique_id=1817054508 instance=ExtResource("8")]
+position = Vector2(-58.5203, -51.9948)
+audio_bus_name = &"Master"
+random_speed = true
+spawn_object = ExtResource("9")
+shoot_direction = "downright"
+speed = 150
+
+[node name="SpawnEnemyTime" type="Timer" parent="EnemySpawner" unique_id=879136976]
+process_mode = 1
+wait_time = 5.0
+autostart = true
+
+[connection signal="timeout" from="PlutoniumSpawner/TimeToSpawn" to="PlutoniumSpawner" method="_on_TimeToSpawn_timeout"]
+[connection signal="timeout" from="EnemySpawner/SpawnEnemyTime" to="EnemySpawner" method="_on_SpawnEnemyTime_timeout"]
